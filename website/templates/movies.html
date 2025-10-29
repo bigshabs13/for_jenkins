@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Movies</title>
+</head>
+<body>
+    <h1>All Movies</h1>
+    <ul>
+        {% for movie in movies %}
+            <li>
+                <strong>{{ movie.title }}</strong> ({{ movie.release_date }})<br>
+                {{ movie.description }}<br>
+                Duration: {{ movie.duration_minutes }} minutes<br>
+                <a href="/edit_movie/{{ movie.id }}/">Edit</a> |
+                <a href="/delete_movie/{{ movie.id }}/">Delete</a>
+            </li>
+        {% empty %}
+            <li>No movies found.</li>
+        {% endfor %}
+    </ul>
+    <a href="/">Back to Home</a>
+</body>
+</html>
